@@ -3,7 +3,7 @@ const path = require("path");
 const zlib = require("zlib");
 const { performance } = require("perf_hooks");
 
-const METHOD = "brotli"; // gzip, brotli, deflate
+const METHOD = "deflate"; // gzip, brotli, deflate
 
 // Directories
 const filesDir = path.join(__dirname, "files");
@@ -71,10 +71,10 @@ const compressFile = async (file) => {
       METHOD === "gzip"
         ? zlib.createGzip(zOptions)
         : METHOD === "deflate"
-        ? zlib.createDeflate(zOptions)
-        : METHOD === "brotli"
-        ? zlib.createBrotliCompress(brotliOptions)
-        : null;
+          ? zlib.createDeflate(zOptions)
+          : METHOD === "brotli"
+            ? zlib.createBrotliCompress(brotliOptions)
+            : null;
 
     if (!compressor) {
       throw new Error("Invalid compression method:", METHOD);
