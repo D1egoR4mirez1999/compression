@@ -1,0 +1,4 @@
+# Benchmark output directories
+brotli/
+gzip/
+deflate/
